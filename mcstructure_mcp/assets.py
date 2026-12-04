@@ -42,7 +42,7 @@ class Element:
     frm: tuple[float, float, float]
     to: tuple[float, float, float]
     faces: dict[str, Face]
-    rotation: dict | None         # element rotation {origin, axis, angle}
+    rotation: dict | None         # element rotation {origin, axis, angle} or (26.x) {origin, x, y, z}
 
 
 @dataclass
@@ -53,23 +53,37 @@ class Model:
     full_opaque: bool = False     # a plain full cube with no transparent pixels (culls neighbours' faces)
 
 
+def _version_key(name: str) -> tuple[int, ...]:
+    """'1.21.11' -> (1, 21, 11); anything that isn't a plain release number sorts lowest."""
+    parts = name.split(".")
+    return tuple(int(p) for p in parts) if all(p.isdigit() for p in parts) else ()
+
+
 def find_client_jar() -> Path | None:
-    """MC_CLIENT_JAR, else a Fabric Loom cache or the launcher's versions folder (1.20.1 preferred)."""
+    """MC_CLIENT_JAR, else the newest release found in a Fabric Loom cache, the launcher's versions folder or
+    Prism Launcher's libraries."""
     env = os.environ.get("MC_CLIENT_JAR")
     if env and Path(env).is_file():
         return Path(env)
     home = Path.home()
-    candidates = [home / ".gradle/caches/fabric-loom/1.20.1/minecraft-client.jar"]
     appdata = Path(os.environ.get("APPDATA", home / "AppData/Roaming"))
+    found: list[tuple[tuple[int, ...], Path]] = []
+
+    def scan(base: Path, jar_name: str) -> None:
+        if base.is_dir():
+            for v in sorted(base.iterdir()):
+                jar = v / jar_name.format(v=v.name)
+                if jar.is_file():
+                    found.append((_version_key(v.name), jar))
+
+    scan(home / ".gradle/caches/fabric-loom", "minecraft-client.jar")
     for base in (appdata / ".minecraft/versions", home / ".minecraft/versions",
                  home / "Library/Application Support/minecraft/versions"):
-        if base.is_dir():
-            for v in sorted(base.iterdir(), reverse=True):
-                candidates.append(v / f"{v.name}.jar")
-    for c in candidates:
-        if c.is_file():
-            return c
-    return None
+        scan(base, "{v}.jar")
+    for prism in (appdata / "PrismLauncher", home / "Library/Application Support/PrismLauncher",
+                  home / ".local/share/PrismLauncher"):
+        scan(prism / "libraries/com/mojang/minecraft", "minecraft-{v}-client.jar")
+    return max(found, key=lambda f: f[0])[1] if found else None
 
 
 class Assets:
@@ -137,7 +151,9 @@ class Assets:
         return merged
 
     @staticmethod
-    def _resolve_tex(textures: dict, key: str, depth: int = 0) -> str | None:
+    def _resolve_tex(textures: dict, key, depth: int = 0) -> str | None:
+        if isinstance(key, dict):          # 26.x: {"sprite": ..., "force_translucent": true}
+            key = key.get("sprite")
         if depth > 8 or key is None:
             return None
         if key.startswith("#"):

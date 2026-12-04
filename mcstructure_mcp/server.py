@@ -57,7 +57,7 @@ def _image(img: PILImage.Image, name: str, max_size: int) -> Image:
 
 # ------------------------------------------------------------------ files
 @mcp.tool()
-def new_structure(name: str, size_x: int, size_y: int, size_z: int, minecraft_version: str = "1.20.1") -> str:
+def new_structure(name: str, size_x: int, size_y: int, size_z: int, minecraft_version: str = "26.2") -> str:
     """Create an empty structure (all positions are structure void until you place blocks).
     minecraft_version sets the saved DataVersion: use the OLDEST version you target (newer games upgrade it)."""
     if minecraft_version not in DATA_VERSIONS:
@@ -202,7 +202,7 @@ def copy_region(name: str, x1: int, y1: int, z1: int, x2: int, y2: int, z2: int,
 @mcp.tool()
 def set_block_nbt(name: str, x: int, y: int, z: int, snbt: str) -> str:
     """Attach block entity NBT, e.g. chest contents:
-    {Items:[{Slot:0b,id:"minecraft:candle",Count:2b}]}  (1.20.1 item format: id + Count)."""
+    {Items:[{Slot:0b,id:"minecraft:candle",count:2}]}  (26.2 item format: id + count; versions before 1.20.5 use "Count":2b)."""
     s = get(name)
     if (x, y, z) not in s.blocks:
         raise ValueError("Place the block first.")

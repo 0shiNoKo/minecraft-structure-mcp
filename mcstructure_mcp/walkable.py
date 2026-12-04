@@ -20,7 +20,7 @@ _OPEN_EXACT = {
     "torch", "soul_torch", "redstone_torch", "lever", "ladder", "vine", "redstone_wire", "tripwire",
     "tripwire_hook", "cobweb", "grass", "short_grass", "tall_grass", "fern", "large_fern", "dead_bush",
     "poppy", "dandelion", "blue_orchid", "allium", "azure_bluet", "oxeye_daisy", "cornflower",
-    "lily_of_the_valley", "wither_rose", "sunflower", "lilac", "rose_bush", "peony", "torchflower",
+    "lily_of_the_valley", "wither_rose", "sunflower", "lilac", "rose_bush", "peony", "torchflower", "golden_dandelion",
     "sugar_cane", "glow_lichen", "sculk_vein", "hanging_roots", "spore_blossom", "nether_sprouts",
     "crimson_roots", "warped_roots", "seagrass", "tall_seagrass", "kelp", "kelp_plant", "snow",
     "moss_carpet", "candle", "nether_portal", "end_portal", "string",

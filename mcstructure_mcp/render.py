@@ -36,6 +36,13 @@ def _rot_matrix(axis: str, deg: float) -> np.ndarray:
     return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 
 
+def _element_matrix(rot: dict) -> np.ndarray:
+    """An element's own rotation: one axis and angle, or (26.x) x, y and z angles applied in that order."""
+    if "axis" in rot:
+        return _rot_matrix(rot["axis"], rot.get("angle", 0))
+    return _rot_matrix("z", rot.get("z", 0)) @ _rot_matrix("y", rot.get("y", 0)) @ _rot_matrix("x", rot.get("x", 0))
+
+
 def _variant_matrix(m: Model) -> np.ndarray:
     # Minecraft: x first, then y; both clockwise (y seen from above: north -> east).
     return _rot_matrix("y", -m.y) @ _rot_matrix("x", -m.x)
@@ -80,7 +87,7 @@ class Renderer:
                     er = None
                     if e.rotation:
                         er = (np.array(e.rotation.get("origin", [8, 8, 8]), float),
-                              _rot_matrix(e.rotation.get("axis", "y"), e.rotation.get("angle", 0)))
+                              _element_matrix(e.rotation))
                     for d, f in e.faces.items():
                         pts = [np.array(q, float) for q in _face_points(d, e.frm, e.to)]
                         n = np.array(DIRS[d], float)

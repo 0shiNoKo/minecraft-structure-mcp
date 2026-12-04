@@ -89,8 +89,9 @@ claude mcp add minecraft-structure --scope user -- python -m mcstructure_mcp.ser
 
 ### Settings (environment variables)
 
-- `MC_CLIENT_JAR` — a Minecraft client jar, e.g. `%APPDATA%/.minecraft/versions/1.20.1/1.20.1.jar`.
-  If unset, the newest version in your launcher's `versions` folder (or a Fabric Loom cache) is used.
+- `MC_CLIENT_JAR` — a Minecraft client jar, e.g. `%APPDATA%/.minecraft/versions/26.2/26.2.jar`.
+  If unset, the newest release found in your launcher's `versions` folder, Prism Launcher's libraries or a
+  Fabric Loom cache is used.
 - `MCSTRUCT_EXTRA_ASSETS` — mod jars or resource folders (containing `assets/`) whose blocks you want to render,
   separated by `;` on Windows and `:` elsewhere.
 - `MCSTRUCT_WORKSPACE` — where `.nbt` files and renders go (default `~/minecraft-structures`).
@@ -106,7 +107,7 @@ Ask your assistant, for example:
 
 ## Versions
 
-Structures are saved with a `DataVersion` (default **1.20.1**). Save with the **oldest** version you target: newer
+Supported up to **26.2** (and 1.21.11). Structures are saved with a `DataVersion` (default **26.2**). Save with the **oldest** version you target: newer
 games upgrade old structures automatically, older games cannot load newer ones — and stick to blocks that exist in
 that version.
 

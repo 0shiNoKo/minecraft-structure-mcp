@@ -60,7 +60,7 @@ Tools
   them, details are invisible in a whole-ship render. layer_text is exact when you need coordinates.
 
 Minecraft facts
-- Axes: x = east, y = up, z = south. Java 1.20.1 block ids (minecraft: prefix optional).
+- Axes: x = east, y = up, z = south. Java 26.2 block ids (minecraft: prefix optional).
 - Stairs: facing = the direction of the HIGH (full) side; half=top for upside-down; shape=straight|inner_*|
   outer_* for corners. Slabs: type=bottom|top|double. Logs/pillars: axis=x|y|z. Panes, bars, fences and walls
   connect via north/east/south/west=true (walls use none/low/tall). Trapdoors: facing, half, open.
